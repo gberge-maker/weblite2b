@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Literatura desde 1868: hacia un mundo líquido</title>
+    <style>
+        /* ----- ESTILOS GLOBALES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #f4f1eb;
+            color: #1a2a3a;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-bottom: 3px solid #c9a84c;
+            margin-bottom: 2rem;
+        }
+        header h1 {
+            font-size: 2.6rem;
+            color: #0b2a3b;
+            letter-spacing: 1px;
+        }
+        header .subtitulo {
+            font-size: 1.1rem;
+            color: #5b6f7e;
+        }
+        header .autora {
+            font-size: 1rem;
+            color: #8a7a5c;
+            font-style: italic;
+        }
+        .infografia {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .infografia img {
+            width: 100%;
+            max-width: 100%;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #eae5dc;
+        }
+        .infografia p {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #8a7a5c;
+        }
+        .presentacion {
+            background: #f9f7f3;
+            padding: 2rem;
+            border-left: 6px solid #c9a84c;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+        }
+        .menu-periodos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .menu-periodos button {
+            background: #fff;
+            border: 1px solid #eae5dc;
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            color: #0b2a3b;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .menu-periodos button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: #c9a84c;
+        }
+        .menu-periodos .fecha-men {
+            display: block;
+            font-size: 0.75rem;
+            color: #8a7a5c;
+        }
+        .seccion {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .seccion.activa {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .seccion h2 {
+            font-size: 2rem;
+            color: #0b2a3b;
+            border-bottom: 3px solid #c9a84c;
+            padding-bottom: 0.5rem;
+        }
+        .seccion .fechas {
+            color: #8a7a5c;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .seccion h3 {
+            font-size: 1.3rem;
+            color: #0b2a3b;
+            margin-top: 1.8rem;
+            border-left: 4px solid #c9a84c;
+            padding-left: 1rem;
+        }
+        .seccion ul {
+            list-style: none;
+            padding: 0;
+        }
+        .seccion ul li {
+            padding: 0.3rem 0 0.3rem 1.4rem;
+            position: relative;
+        }
+        .seccion ul li::before {
+            content: '◆';
+            color: #c9a84c;
+            position: absolute;
+            left: 0;
+            font-size: 0.6rem;
+            top: 0.55rem;
+        }
+        .pintor-destacado {
+            background: #f9f7f3;
+            padding: 1rem 1.5rem;
+            border-left: 4px solid #c9a84c;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .cuestionario {
+            background: #f9f7f3;
+            border-radius: 14px;
+            padding: 2rem;
+            border-left: 6px solid #c9a84c;
+            margin: 2.5rem 0;
+        }
+        .pregunta {
+            background: #fff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .pregunta label {
+            display: block;
+            padding: 0.3rem 0 0.3rem 1.8rem;
+            position: relative;
+            cursor: pointer;
+        }
+        .pregunta label input {
+            position: absolute;
+            left: 0;
+            top: 0.45rem;
+        }
+        .respuesta {
+            margin-top: 0.5rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+        .respuesta.correcta {
+            background: #e6f4ea;
+            color: #1e7e34;
+            border-left: 4px solid #1e7e34;
+            display: block;
+        }
+        .respuesta.incorrecta {
+            background: #fce8e6;
+            color: #b31412;
+            border-left: 4px solid #b31412;
+            display: block;
+        }
+        .btn-comprobar {
+            padding: 0.6rem 2rem;
+            background: #c9a84c;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+        .btn-comprobar:hover {
+            background: #b08f3a;
+        }
+        .btn-volver {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.8rem;
+            background: #0b2a3b;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+        .btn-volver:hover {
+            background: #c9a84c;
+        }
+        .reflexion-box {
+            background: #f9f7f3;
+            border-radius: 14px;
+            padding: 2rem;
+            border-left: 6px solid #c9a84c;
+        }
+        .reflexion-box textarea {
+            width: 100%;
+            padding: 1rem;
+            font-family: 'Georgia', serif;
+            border: 1px solid #ddd8ce;
+            border-radius: 10px;
+            min-height: 120px;
+            margin: 0.5rem 0 1rem;
+        }
+        .btn-guardar {
+            padding: 0.6rem 2rem;
+            background: #c9a84c;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+        .btn-guardar:hover {
+            background: #b08f3a;
+        }
+        .mensaje-guardado {
+            display: none;
+            color: #1e7e34;
+            font-style: italic;
+        }
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: #8a7a5c;
+            border-top: 2px solid #e8e3da;
+            padding-top: 2rem;
+        }
+        footer .nombre {
+            color: #0b2a3b;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .menu-periodos { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>📜 Literatura desde 1868: hacia un mundo líquido</h1>
+        <div class="subtitulo">Movimientos literarios de la literatura española e hispanoamericana</div>
+        <div class="autora">Georgina Via Bergé</div>
+    </header>
+
+    <div class="infografia">
+        <img src="img/canva-1.png" alt="Línea cronológica - parte 1" />
+        <img src="img/canva-2.png" alt="Línea cronológica - parte 2" />
+        <p>Línea cronológica diseñada con Canva · Literatura desde 1868: hacia un mundo líquido</p>
+    </div>
+
+    <div class="presentacion">
+        <h2 style="color:#0b2a3b;">Bienvenida al repositorio literario</h2>
+        <p>Este espacio ofrece un recorrido por los principales movimientos literarios desde 1868 hasta la actualidad, con especial atención a la literatura española y la hispanoamericana del siglo XX. Cada período incluye información sintetizada, autoevaluaciones y recursos para el estudio.</p>
+        <p><strong>Georgina Via Bergé</strong> · Lengua y Literatura Castellana · 2.º de Bachillerato</p>
+    </div>
+
+    <h2 style="font-size:1.8rem; color:#0b2a3b; border-bottom:2px solid #e8e3da; padding-bottom:0.5rem;">📖 Periodos literarios</h2>
+
+    <div class="menu-periodos">
+        <button onclick="mostrarSeccion('realismo')">Realismo y Naturalismo<span class="fecha-men">desde 1868</span></button>
+        <button onclick="mostrarSeccion('generacion98')">Generación del 98 y Modernismo<span class="fecha-men">desde 1898</span></button>
+        <button onclick="mostrarSeccion('novecentismo')">Novecentismo / G. del 14<span class="fecha-men">desde 1914</span></button>
+        <button onclick="mostrarSeccion('vanguardias')">Vanguardias<span class="fecha-men">desde 1920</span></button>
+        <button onclick="mostrarSeccion('generacion27')">Generación del 27<span class="fecha-men">desde 1927</span></button>
+        <button onclick="mostrarSeccion('posguerra')">Poesía posterior a la Guerra Civil<span class="fecha-men">desde 1939</span></button>
+        <button onclick="mostrarSeccion('democracia')">Literatura en democracia<span class="fecha-men">desde 1975</span></button>
+        <button onclick="mostrarSeccion('hispanoamericana')">Literatura hispanoamericana (s. XX)<span class="fecha-men">desde 1900</span></button>
+        <button onclick="mostrarSeccion('reflexion')" style="background:#0b2a3b; color:#fff;">📖 Reflexión final</button>
+    </div>
+
+    <!-- ===== SECCIONES ===== -->
+    <div id="realismo" class="seccion">
+        <h2>Realismo y Naturalismo</h2>
+        <div class="fechas">📅 desde 1868</div>
+        <h3>Contexto histórico</h3>
+        <p>El Realismo nace en el contexto de la sociedad industrial del siglo XIX. Triunfa en España después de la Revolución de 1868. Busca reflejar la realidad contemporánea con verosimilitud y atención al detalle.</p>
+        <h3>Características</h3>
+        <ul><li>Verosimilitud y atención al detalle</li><li>Descripciones y diálogos abundantes</li><li>Personajes que reflejan la realidad contemporánea</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Benito Pérez Galdós · <em>Fortunata y Jacinta</em></li><li>Leopoldo Alas, Clarín · <em>La Regenta</em></li><li>Emilia Pardo Bazán · <em>Los pazos de Ulloa</em></li></ul>
+        <div class="pintor-destacado">🎨 Joaquín Sorolla · <em>Paseo a orillas del mar</em> (1909)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Cuándo triunfa el Realismo en España?</p><label><input type="radio" name="r1q1" value="a"> a) Después de la Revolución de 1868</label><label><input type="radio" name="r1q1" value="b"> b) Con la Restauración</label><label><input type="radio" name="r1q1" value="c"> c) A finales del XIX</label><div class="respuesta" id="r1r1"></div></div>
+            <div class="pregunta"><p>2. ¿Qué obra de Galdós es un fresco de la sociedad?</p><label><input type="radio" name="r1q2" value="a"> a) Doña Perfecta</label><label><input type="radio" name="r1q2" value="b"> b) Fortunata y Jacinta</label><label><input type="radio" name="r1q2" value="c"> c) Misericordia</label><div class="respuesta" id="r1r2"></div></div>
+            <div class="pregunta"><p>3. ¿Qué obra de Clarín está ambientada en Vetusta?</p><label><input type="radio" name="r1q3" value="a"> a) ¡Adiós, Cordera!</label><label><input type="radio" name="r1q3" value="b"> b) La Regenta</label><label><input type="radio" name="r1q3" value="c"> c) Solos y Paliques</label><div class="respuesta" id="r1r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r1', {q1:'a',q2:'b',q3:'b'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="generacion98" class="seccion">
+        <h2>Generación del 98 y Modernismo</h2>
+        <div class="fechas">📅 desde 1898</div>
+        <h3>Contexto histórico</h3>
+        <p>El Desastre de 1898 (pérdida de Cuba, Puerto Rico y Filipinas) marca el inicio de este período. Los modernistas buscan la belleza formal; los del 98 reflexionan sobre el problema de España.</p>
+        <h3>Modernismo</h3>
+        <ul><li>Exotismo, esteticismo, musicalidad</li><li>Rechazo de la moral burguesa</li></ul>
+        <h3>Generación del 98</h3>
+        <ul><li>Preocupación por España</li><li>Existencialismo y paisaje como símbolo</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Antonio Machado · <em>Campos de Castilla</em></li><li>Ramón María del Valle-Inclán · <em>Luces de bohemia</em></li><li>Miguel de Unamuno · <em>Niebla</em></li></ul>
+        <div class="pintor-destacado">🎨 Ramón Casas · <em>Ramón Casas y Pere Romeu en un tándem</em> (1897)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Qué hecho marca la Generación del 98?</p><label><input type="radio" name="r2q1" value="a"> a) Revolución de 1868</label><label><input type="radio" name="r2q1" value="b"> b) Desastre del 98</label><label><input type="radio" name="r2q1" value="c"> c) I Guerra Mundial</label><div class="respuesta" id="r2r1"></div></div>
+            <div class="pregunta"><p>2. ¿Cuál es un rasgo del Modernismo?</p><label><input type="radio" name="r2q2" value="a"> a) Preocupación por Castilla</label><label><input type="radio" name="r2q2" value="b"> b) Exotismo y esteticismo</label><label><input type="radio" name="r2q2" value="c"> c) Lenguaje sobrio</label><div class="respuesta" id="r2r2"></div></div>
+            <div class="pregunta"><p>3. ¿Quién creó el esperpento?</p><label><input type="radio" name="r2q3" value="a"> a) Machado</label><label><input type="radio" name="r2q3" value="b"> b) Valle-Inclán</label><label><input type="radio" name="r2q3" value="c"> c) Unamuno</label><div class="respuesta" id="r2r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r2', {q1:'b',q2:'b',q3:'b'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="novecentismo" class="seccion">
+        <h2>Novecentismo / Generación del 14</h2>
+        <div class="fechas">📅 desde 1914</div>
+        <h3>Contexto histórico</h3>
+        <p>España, neutral durante la Primera Guerra Mundial. Defienden un arte puro, racional y deshumanizado.</p>
+        <h3>Características</h3>
+        <ul><li>Racionalismo y rechazo de lo sentimental</li><li>Arte puro y deshumanizado</li><li>Estilo depurado y pulcro</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>José Ortega y Gasset · <em>La deshumanización del arte</em></li><li>Juan Ramón Jiménez · <em>Platero y yo</em></li><li>Ramón Gómez de la Serna · <em>Greguerías</em></li></ul>
+        <div class="pintor-destacado">🎨 Joaquim Sunyer · <em>Cala Forn</em> (1917)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Qué movimiento defiende el "arte puro"?</p><label><input type="radio" name="r3q1" value="a"> a) Modernismo</label><label><input type="radio" name="r3q1" value="b"> b) Novecentismo</label><label><input type="radio" name="r3q1" value="c"> c) Generación del 98</label><div class="respuesta" id="r3r1"></div></div>
+            <div class="pregunta"><p>2. ¿Quién escribió <em>La deshumanización del arte</em>?</p><label><input type="radio" name="r3q2" value="a"> a) Gómez de la Serna</label><label><input type="radio" name="r3q2" value="b"> b) Ortega y Gasset</label><label><input type="radio" name="r3q2" value="c"> c) Juan Ramón Jiménez</label><div class="respuesta" id="r3r2"></div></div>
+            <div class="pregunta"><p>3. ¿Qué obra de Juan Ramón Jiménez es prosa poética?</p><label><input type="radio" name="r3q3" value="a"> a) <em>Diario de un poeta...</em></label><label><input type="radio" name="r3q3" value="b"> b) <em>Platero y yo</em></label><label><input type="radio" name="r3q3" value="c"> c) <em>Dios deseado</em></label><div class="respuesta" id="r3r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r3', {q1:'b',q2:'b',q3:'b'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="vanguardias" class="seccion">
+        <h2>Vanguardias</h2>
+        <div class="fechas">📅 desde 1920</div>
+        <h3>Contexto histórico</h3>
+        <p>Tras la Primera Guerra Mundial, los ismos rompen con la lógica y el realismo.</p>
+        <h3>Principales movimientos</h3>
+        <ul><li>Futurismo, Dadaísmo, Cubismo, Surrealismo</li><li>Creacionismo, Ultraísmo</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Vicente Huidobro · <em>Altazor</em></li><li>Guillermo de Torre · <em>Hélices</em></li><li>César Vallejo · <em>Trilce</em></li></ul>
+        <div class="pintor-destacado">🎨 Salvador Dalí · <em>La persistencia de la memoria</em> (1931)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Qué vanguardia explora el inconsciente?</p><label><input type="radio" name="r4q1" value="a"> a) Futurismo</label><label><input type="radio" name="r4q1" value="b"> b) Dadaísmo</label><label><input type="radio" name="r4q1" value="c"> c) Surrealismo</label><div class="respuesta" id="r4r1"></div></div>
+            <div class="pregunta"><p>2. ¿Qué movimiento crea el mundo con palabras?</p><label><input type="radio" name="r4q2" value="a"> a) Ultraísmo</label><label><input type="radio" name="r4q2" value="b"> b) Creacionismo</label><label><input type="radio" name="r4q2" value="c"> c) Cubismo</label><div class="respuesta" id="r4r2"></div></div>
+            <div class="pregunta"><p>3. ¿Quién escribió <em>Altazor</em>?</p><label><input type="radio" name="r4q3" value="a"> a) Neruda</label><label><input type="radio" name="r4q3" value="b"> b) Vallejo</label><label><input type="radio" name="r4q3" value="c"> c) Huidobro</label><div class="respuesta" id="r4r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r4', {q1:'c',q2:'b',q3:'c'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="generacion27" class="seccion">
+        <h2>Generación del 27</h2>
+        <div class="fechas">📅 desde 1927</div>
+        <h3>Contexto histórico</h3>
+        <p>Homenaje a Góngora en 1927. Mezclan tradición y vanguardia.</p>
+        <h3>Características</h3>
+        <ul><li>Eclecticismo: popular y culto</li><li>Influencia surrealista y vanguardista</li><li>Preocupación social</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Federico García Lorca · <em>Romancero gitano</em></li><li>Rafael Alberti · <em>Marinero en tierra</em></li><li>Pedro Salinas · <em>La voz a ti debida</em></li></ul>
+        <div class="pintor-destacado">🎨 Pablo Picasso · <em>Guernica</em> (1937)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Quién escribió <em>Romancero gitano</em>?</p><label><input type="radio" name="r5q1" value="a"> a) Alberti</label><label><input type="radio" name="r5q1" value="b"> b) Lorca</label><label><input type="radio" name="r5q1" value="c"> c) Salinas</label><div class="respuesta" id="r5r1"></div></div>
+            <div class="pregunta"><p>2. ¿Cuál es una autora del 27?</p><label><input type="radio" name="r5q2" value="a"> a) Concha Méndez</label><label><input type="radio" name="r5q2" value="b"> b) Ana María Matute</label><label><input type="radio" name="r5q2" value="c"> c) Carmen Martín Gaite</label><div class="respuesta" id="r5r2"></div></div>
+            <div class="pregunta"><p>3. ¿Qué obra refleja la conmoción de la guerra?</p><label><input type="radio" name="r5q3" value="a"> a) Cántico</label><label><input type="radio" name="r5q3" value="b"> b) Guernica</label><label><input type="radio" name="r5q3" value="c"> c) La voz a ti debida</label><div class="respuesta" id="r5r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r5', {q1:'b',q2:'a',q3:'b'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="posguerra" class="seccion">
+        <h2>Poesía posterior a la Guerra Civil</h2>
+        <div class="fechas">📅 desde 1939</div>
+        <h3>Contexto histórico</h3>
+        <p>Tras la Guerra Civil, surge la poesía arraigada (formalista) y desarraigada (existencial).</p>
+        <h3>Etapas</h3>
+        <ul><li>Años 40: poesía arraigada y desarraigada (Dámaso Alonso)</li><li>Años 50: poesía social (Otero, Celaya, Hierro)</li><li>Años 70: Novísimos (Gimferrer, Moix, Panero)</li></ul>
+        <div class="pintor-destacado">🎨 Antonio Saura · <em>El grito n.º 7</em> (1959)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Qué obra inaugura la poesía existencial?</p><label><input type="radio" name="r6q1" value="a"> a) Hijos de la ira</label><label><input type="radio" name="r6q1" value="b"> b) Pido la paz...</label><label><input type="radio" name="r6q1" value="c"> c) Tratado de urbanismo</label><div class="respuesta" id="r6r1"></div></div>
+            <div class="pregunta"><p>2. ¿Quién escribió "la poesía es un arma cargada de futuro"?</p><label><input type="radio" name="r6q2" value="a"> a) Otero</label><label><input type="radio" name="r6q2" value="b"> b) Celaya</label><label><input type="radio" name="r6q2" value="c"> c) Hierro</label><div class="respuesta" id="r6r2"></div></div>
+            <div class="pregunta"><p>3. ¿Cómo se llaman los poetas de los 70 influidos por el rock?</p><label><input type="radio" name="r6q3" value="a"> a) Novísimos</label><label><input type="radio" name="r6q3" value="b"> b) Grupo de los 50</label><label><input type="radio" name="r6q3" value="c"> c) Generación X</label><div class="respuesta" id="r6r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r6', {q1:'a',q2:'b',q3:'a'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="democracia" class="seccion">
+        <h2>Literatura en democracia</h2>
+        <div class="fechas">📅 desde 1975</div>
+        <h3>Contexto histórico</h3>
+        <p>Transición democrática, integración en Europa. Conviven vanguardia y narración tradicional.</p>
+        <h3>Características</h3>
+        <ul><li>Variedad temática y de géneros</li><li>Novela negra e histórica</li><li>Memoria histórica</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Eduardo Mendoza · <em>La verdad sobre el caso Savolta</em></li><li>Antonio Muñoz Molina · <em>El jinete polaco</em></li><li>Almudena Grandes · <em>Inés y la alegría</em></li></ul>
+        <div class="pintor-destacado">🎨 Eduardo Arroyo · <em>El rostro de la resistencia</em> (1976)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Quién escribió <em>La verdad sobre el caso Savolta</em>?</p><label><input type="radio" name="r7q1" value="a"> a) Muñoz Molina</label><label><input type="radio" name="r7q1" value="b"> b) Mendoza</label><label><input type="radio" name="r7q1" value="c"> c) Marías</label><div class="respuesta" id="r7r1"></div></div>
+            <div class="pregunta"><p>2. ¿Qué género triunfa en la democracia?</p><label><input type="radio" name="r7q2" value="a"> a) Novela pastoril</label><label><input type="radio" name="r7q2" value="b"> b) Novela negra</label><label><input type="radio" name="r7q2" value="c"> c) Novela caballeresca</label><div class="respuesta" id="r7r2"></div></div>
+            <div class="pregunta"><p>3. ¿Quién escribió <em>Inés y la alegría</em>?</p><label><input type="radio" name="r7q3" value="a"> a) Matute</label><label><input type="radio" name="r7q3" value="b"> b) Martín Gaite</label><label><input type="radio" name="r7q3" value="c"> c) Grandes</label><div class="respuesta" id="r7r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r7', {q1:'b',q2:'b',q3:'c'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <div id="hispanoamericana" class="seccion">
+        <h2>Literatura hispanoamericana (s. XX)</h2>
+        <div class="fechas">📅 desde 1900</div>
+        <h3>Contexto histórico</h3>
+        <p>Boom de la novela hispanoamericana. Realismo mágico y exploración de lo americano.</p>
+        <h3>Características</h3>
+        <ul><li>Integración de lo fantástico y lo real</li><li>Estructura narrativa no lineal</li><li>Compromiso con la realidad</li></ul>
+        <h3>Autores destacados</h3>
+        <ul><li>Gabriel García Márquez · <em>Cien años de soledad</em></li><li>Julio Cortázar · <em>Rayuela</em></li><li>Jorge Luis Borges · <em>El Aleph</em></li></ul>
+        <div class="pintor-destacado">🎨 Frida Kahlo · <em>Las dos Fridas</em> (1939)</div>
+        <div class="cuestionario"><h3>🧠 Autoevaluación</h3>
+            <div class="pregunta"><p>1. ¿Quién escribió <em>Cien años de soledad</em>?</p><label><input type="radio" name="r8q1" value="a"> a) Vargas Llosa</label><label><input type="radio" name="r8q1" value="b"> b) García Márquez</label><label><input type="radio" name="r8q1" value="c"> c) Fuentes</label><div class="respuesta" id="r8r1"></div></div>
+            <div class="pregunta"><p>2. ¿Qué movimiento mezcla lo real y lo fantástico?</p><label><input type="radio" name="r8q2" value="a"> a) Realismo mágico</label><label><input type="radio" name="r8q2" value="b"> b) Modernismo</label><label><input type="radio" name="r8q2" value="c"> c) Naturalismo</label><div class="respuesta" id="r8r2"></div></div>
+            <div class="pregunta"><p>3. ¿Quién escribió <em>Rayuela</em>?</p><label><input type="radio" name="r8q3" value="a"> a) Borges</label><label><input type="radio" name="r8q3" value="b"> b) Cortázar</label><label><input type="radio" name="r8q3" value="c"> c) Bolaño</label><div class="respuesta" id="r8r3"></div></div>
+            <button class="btn-comprobar" onclick="corregir('r8', {q1:'b',q2:'a',q3:'b'})">🔍 Comprobar</button>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <!-- ===== REFLEXIÓN FINAL ===== -->
+    <div id="reflexion" class="seccion">
+        <h2>📖 Reflexión final</h2>
+        <div class="reflexion-box">
+            <p>Después de recorrer todos los movimientos literarios desde 1868 hasta la actualidad, es momento de hacer una pausa y reflexionar sobre tu propio aprendizaje.</p>
+            <p>Responde a estas preguntas en el espacio siguiente:</p>
+            <ul style="list-style:none; padding:0.5rem 0 0 1.5rem; color:#3d4f5e;">
+                <li style="padding:0.2rem 0;">◆ ¿Qué movimiento te ha interesado más y por qué?</li>
+                <li style="padding:0.2rem 0;">◆ ¿Qué autora o autor te ha sorprendido?</li>
+                <li style="padding:0.2rem 0;">◆ ¿Qué relación encuentras entre la literatura y el contexto histórico de cada período?</li>
+                <li style="padding:0.2rem 0;">◆ ¿Cómo crees que la literatura refleja el "mundo líquido" del que habla el título?</li>
+            </ul>
+            <textarea id="reflexionText" placeholder="Escribe aquí tu reflexión personal..."></textarea>
+            <button class="btn-guardar" onclick="guardarReflexion()">💾 Guarda tu reflexión</button>
+            <p class="mensaje-guardado" id="mensajeGuardado">✅ ¡Reflexión guardada!</p>
+        </div>
+        <button class="btn-volver" onclick="mostrarSeccion('inicio')">← Volver al menú principal</button>
+    </div>
+
+    <footer>
+        <p><span class="nombre">Georgina Via Bergé</span> · Lengua y Literatura Castellana · 2.º de Bachillerato</p>
+        <p style="font-size:0.85rem; margin-top:0.3rem;">Literatura desde 1868: hacia un mundo líquido · 2026</p>
+    </footer>
+
+</div>
+
+<script>
+    function mostrarSeccion(id) {
+        document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+        if (id === 'inicio') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        const target = document.getElementById(id);
+        if (target) { target.classList.add('activa'); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+
+    function corregir(prefix, correctas) {
+        const justificaciones = {
+            r1q1: 'El Realismo triunfa después de la Revolución de 1868.',
+            r1q2: 'Fortunata y Jacinta es un fresco de la sociedad madrileña.',
+            r1q3: 'La Regenta está ambientada en Vetusta (Oviedo).',
+            r2q1: 'El Desastre del 98 marcó a la Generación del 98.',
+            r2q2: 'El Modernismo se caracteriza por el exotismo y el esteticismo.',
+            r2q3: 'Valle-Inclán creó el esperpento en Luces de bohemia.',
+            r3q1: 'El Novecentismo defiende un arte puro y deshumanizado.',
+            r3q2: 'Ortega y Gasset escribió La deshumanización del arte.',
+            r3q3: 'Platero y yo es una obra en prosa poética.',
+            r4q1: 'El Surrealismo exploró el inconsciente y los sueños.',
+            r4q2: 'El Creacionismo crea el mundo con las palabras del poeta.',
+            r4q3: 'Vicente Huidobro escribió Altazor.',
+            r5q1: 'Lorca escribió Romancero gitano.',
+            r5q2: 'Concha Méndez es una autora del 27.',
+            r5q3: 'Guernica denuncia la guerra civil.',
+            r6q1: 'Hijos de la ira inaugura la poesía existencial.',
+            r6q2: 'Celaya escribió "la poesía es un arma cargada de futuro".',
+            r6q3: 'Los Novísimos recibieron influencia del rock y el cine.',
+            r7q1: 'Mendoza escribió La verdad sobre el caso Savolta.',
+            r7q2: 'La novela negra triunfa en democracia.',
+            r7q3: 'Grandes escribió Inés y la alegría.',
+            r8q1: 'García Márquez escribió Cien años de soledad.',
+            r8q2: 'El realismo mágico mezcla lo real y lo fantástico.',
+            r8q3: 'Cortázar escribió Rayuela.'
+        };
+        for (let key in correctas) {
+            const selected = document.querySelector(`input[name="${prefix}${key}"]:checked`);
+            const respuestaDiv = document.getElementById(`${prefix}r${key.slice(1)}`);
+            if (selected) {
+                if (selected.value === correctas[key]) {
+                    respuestaDiv.className = 'respuesta correcta';
+                    respuestaDiv.textContent = '✅ Correcto. ' + (justificaciones[`${prefix}${key}`] || '');
+                } else {
+                    respuestaDiv.className = 'respuesta incorrecta';
+                    respuestaDiv.textContent = '❌ Incorrecto. ' + (justificaciones[`${prefix}${key}`] || '');
+                }
+            } else {
+                respuestaDiv.className = 'respuesta incorrecta';
+                respuestaDiv.textContent = '⚠️ Selecciona una opción.';
+            }
+        }
+    }
+
+    function guardarReflexion() {
+        const text = document.getElementById('reflexionText').value;
+        if (text.trim() === '') { alert('Por favor, escribe alguna reflexión.'); return; }
+        localStorage.setItem('reflexionCronoslit', text);
+        const msg = document.getElementById('mensajeGuardado');
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        const guardada = localStorage.getItem('reflexionCronoslit');
+        if (guardada) { document.getElementById('reflexionText').value = guardada; }
+    });
+</script>
+</body>
+</html>
+"web completa i definitiva"
